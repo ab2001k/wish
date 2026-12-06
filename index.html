@@ -440,7 +440,7 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
         }
 
-        /* Hidden Matrix Easter Egg Overlay */
+      /* Hidden Matrix Easter Egg Overlay */
         #matrix-overlay {
             position: fixed;
             inset: 0;
@@ -460,6 +460,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            display: block;
             z-index: 0;
             pointer-events: none;
         }
@@ -477,56 +478,74 @@
         }
 
         .hacked-title {
-            color: #22c55e;
-            font-size: clamp(2.4rem, 10vw, 4.25rem);
+            color: #00ff41;
+            font-size: clamp(2.5rem, 10vw, 4.25rem);
             line-height: 1;
-            margin: 0 0 1.5rem 0;
-            letter-spacing: 0.08em;
-            text-shadow: 0 0 18px rgba(34, 197, 94, 0.85);
+            margin: 0 0 1.75rem 0;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 18px rgba(0, 255, 65, 0.85), 0 0 36px rgba(0, 255, 65, 0.35);
         }
 
         #matrix-controls {
             width: 100%;
             opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.9s ease, transform 0.9s ease;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
             pointer-events: none;
-            background: rgba(0, 18, 6, 0.88);
+            background: rgba(0, 14, 4, 0.88);
             padding: 1.75rem 1.5rem;
             border-radius: 1rem;
-            border: 1px solid #22c55e;
-            box-shadow: 0 0 36px rgba(34, 197, 94, 0.28);
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 36px rgba(0, 255, 65, 0.25);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         #matrix-controls.visible {
             opacity: 1;
+            visibility: visible;
             transform: translateY(0);
             pointer-events: auto;
         }
 
+        .matrix-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin: 0 0 1.5rem 0;
+            color: #ffffff;
+            font-size: clamp(1.65rem, 6vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
         .matrix-btn {
-            background: rgba(34, 197, 94, 0.14);
-            color: #4ade80;
-            border: 2px solid #22c55e;
+            background: rgba(0, 255, 65, 0.12);
+            color: #00ff41;
+            border: 2px solid #00ff41;
             padding: 0.85rem 1.25rem;
             font-size: 1.5rem;
             text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
             width: 100%;
             margin-bottom: 0.85rem;
             transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             font-weight: bold;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             border-radius: 0.5rem;
         }
 
         .matrix-btn:hover, .matrix-btn:focus-visible {
-            background: #22c55e;
+            background: #00ff41;
             color: #000000;
-            box-shadow: 0 0 22px rgba(34, 197, 94, 0.7);
+            box-shadow: 0 0 22px rgba(0, 255, 65, 0.7);
         }
 
         .matrix-btn-back {
@@ -536,18 +555,20 @@
             padding: 0.7rem 1.25rem;
             font-size: 1.25rem;
             cursor: pointer;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
             width: 100%;
             transition: background-color 0.2s ease, color 0.2s ease;
             border-radius: 0.5rem;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
         }
 
         .matrix-btn-back:hover, .matrix-btn-back:focus-visible {
             background: #ffffff;
             color: #000000;
         }
-
         /* Toast Notifications */
         #toast-container {
             position: fixed;
@@ -1122,9 +1143,31 @@
         <div class="matrix-content">
             <h1 class="hacked-title">SYSTEM HACKED</h1>
             <div id="matrix-controls">
-                <h2 class="text-white text-2xl sm:text-3xl mb-6 font-bold tracking-widest">...Just Kidding! 😜</h2>
-                <a href="https://wa.me/918822967314" target="_blank" rel="noopener noreferrer" class="matrix-btn">&gt; TALK TO DEV_</a>
-                <button type="button" onclick="exitMatrix()" class="matrix-btn-back">&lt; GO BACK</button>
+                <h2 class="matrix-heading-row">
+                    <span>...Just Kidding!</span>
+                    <!-- Custom Vector Winking Icon (No flat emoji) -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(0, 255, 65, 0.65));">
+                        <circle cx="12" cy="12" r="10" stroke="#00ff41" stroke-width="2"/>
+                        <circle cx="8.5" cy="9.5" r="1.4" fill="#00ff41"/>
+                        <path d="M13.75 9.5C14.35 8.7 15.65 8.7 16.25 9.5" stroke="#00ff41" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8 14.25C9.1 16 14.9 16 16 14.25" stroke="#00ff41" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </h2>
+
+                <a href="https://ab2001k.github.io/visit/" target="_blank" rel="noopener noreferrer" class="matrix-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <span>TALK TO DEV_</span>
+                </a>
+
+                <button type="button" onclick="exitMatrix()" class="matrix-btn-back">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>GO BACK</span>
+                </button>
             </div>
         </div>
     </div>
@@ -3328,7 +3371,8 @@
         }
 
         // ==========================================================
-        // HIDDEN MATRIX EASTER EGG (Clean RAF Loop & Properly Timed Controls)
+       // ==========================================================
+        // HIDDEN MATRIX EASTER EGG (Clean Waterfall + 4s Delayed Controls)
         // ==========================================================
         function triggerEasterEgg() {
             const title = document.getElementById('app-title');
@@ -3348,16 +3392,19 @@
         function openMatrixOverlay() {
             const overlay = document.getElementById('matrix-overlay');
             const controls = document.getElementById('matrix-controls');
+
             controls.classList.remove('visible');
             overlay.classList.remove('hidden-screen');
 
             startMatrixRain();
 
+            // Keep controls hidden initially, then smoothly fade in after 4 seconds
             clearTimeout(matrixControlsTimer);
             matrixControlsTimer = setTimeout(() => {
                 controls.classList.add('visible');
-            }, 1200);
+            }, 4000);
 
+            if (matrixEscHandler) window.removeEventListener('keydown', matrixEscHandler);
             matrixEscHandler = (e) => {
                 if (e.key === 'Escape') exitMatrix();
             };
@@ -3367,6 +3414,7 @@
         function exitMatrix() {
             const overlay = document.getElementById('matrix-overlay');
             const controls = document.getElementById('matrix-controls');
+
             overlay.classList.add('hidden-screen');
             controls.classList.remove('visible');
 
@@ -3388,7 +3436,6 @@
         }
 
         function startMatrixRain() {
-            // Prevent duplicate loops
             if (matrixRafId !== null) {
                 cancelAnimationFrame(matrixRafId);
                 matrixRafId = null;
@@ -3398,58 +3445,65 @@
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
 
-            const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@%';
+            const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
             const fontSize = 16;
+            let width = 0;
+            let height = 0;
             let drops = [];
 
-            const resizeCanvas = () => {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-                const columns = Math.max(1, Math.floor(canvas.width / fontSize));
-                drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -25));
+            const setupCanvas = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                // Clean black start + unified top row for crisp waterfall drop
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, width, height);
+
+                const columns = Math.max(1, Math.floor(width / fontSize));
+                drops = new Array(columns).fill(1);
             };
 
-            resizeCanvas();
+            setupCanvas();
             if (matrixResizeHandler) window.removeEventListener('resize', matrixResizeHandler);
-            matrixResizeHandler = resizeCanvas;
+            matrixResizeHandler = setupCanvas;
             window.addEventListener('resize', matrixResizeHandler);
 
-            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let lastFrame = 0;
-            const frameInterval = 42; // ~24fps classic terminal cadence, low CPU usage
+            let lastTime = 0;
+            const stepMs = 33; // Crisp ~30fps classic Matrix fall speed
 
-            const draw = (timestamp) => {
-                if (timestamp - lastFrame >= frameInterval) {
-                    lastFrame = timestamp;
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const renderFrame = (now) => {
+                if (!lastTime || now - lastTime >= stepMs) {
+                    lastTime = now;
 
-                    ctx.fillStyle = '#22c55e';
+                    // Soft trailing fade for clean waterfall streaks
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                    ctx.fillRect(0, 0, width, height);
+
+                    ctx.fillStyle = '#00ff41';
                     ctx.font = `${fontSize}px monospace`;
 
                     for (let i = 0; i < drops.length; i++) {
-                        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                        const char = letters.charAt(Math.floor(Math.random() * letters.length));
+                        const x = i * fontSize;
                         const y = drops[i] * fontSize;
-                        if (y > 0) ctx.fillText(text, i * fontSize, y);
-                        if (y > canvas.height && Math.random() > 0.97) {
+
+                        ctx.fillText(char, x, y);
+
+                        if (y > height && Math.random() > 0.975) {
                             drops[i] = 0;
                         }
                         drops[i]++;
                     }
                 }
-                if (!reducedMotion) {
-                    matrixRafId = requestAnimationFrame(draw);
-                }
+                matrixRafId = requestAnimationFrame(renderFrame);
             };
 
-            if (reducedMotion) {
-                // Draw a single static matrix frame for reduced-motion users
-                for (let step = 0; step < 30; step++) draw(step * frameInterval);
-            } else {
-                matrixRafId = requestAnimationFrame(draw);
-            }
+            matrixRafId = requestAnimationFrame(renderFrame);
         }
-
         // ==========================================================
         // BOOTSTRAP & GLOBAL EVENT LISTENERS
         // ==========================================================
